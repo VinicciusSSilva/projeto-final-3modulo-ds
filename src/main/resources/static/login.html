@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <main class="tela-centro">
+        <section class="card">
+            <h1>Controle de Estoque</h1>
+            <p class="subtitulo">Entre com seu login e senha</p>
+
+            <!-- Aqui aparecem os avisos (erro, logout, cadastro feito) -->
+            <div id="mensagem" class="mensagem"></div>
+
+            <!-- O formulário envia direto para o Spring Security (POST /login) -->
+            <form action="/login" method="post">
+                <label for="login">Login</label>
+                <input type="text" id="login" name="login" required autofocus autocomplete="username">
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" required autocomplete="current-password">
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <p class="rodape-card">Ainda não tem conta? <a href="/cadastro.html">Cadastre-se</a></p>
+        </section>
+    </main>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>

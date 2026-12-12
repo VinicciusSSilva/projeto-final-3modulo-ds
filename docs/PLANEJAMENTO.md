@@ -24,7 +24,7 @@
 | # | Etapa | Entrega | Critérios cobertos |
 |---|---|---|---|
 | 1 | Base (feita) | pom, application.properties, script SQL, model, repository | Modelagem, camadas, conexão/persistência |
-| 2 | Segurança e usuários | SecurityConfig, UserDetailsService, UsuarioService, cadastro, login/logout | RF01, RF02 |
+| 2 | Segurança e usuários (feita) | SecurityConfig, UsuarioDetailsService, UsuarioService/Controller, GlobalExceptionHandler, telas login, cadastro e principal | RF01, RF02 |
 | 3 | Categorias | CategoriaService/Controller, bloqueio de exclusão com produtos | RF03 |
 | 4 | Produtos | ProdutoService/Controller, usuário logado automático, pesquisa por nome | RF04, RF05 |
 | 5 | Movimentações | `@Transactional`, entrada/saída, bloqueio de saída > estoque | RF06 |
