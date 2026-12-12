@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página principal - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <!-- Topo com o nome do usuário logado e o botão de sair -->
+    <header class="topo">
+        <h1>Controle de Estoque</h1>
+        <div class="usuario">
+            <span id="nomeUsuario">Carregando...</span>
+            <!-- Logout: o Spring Security encerra a sessão em POST /logout -->
+            <form action="/logout" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <h2>Menu</h2>
+
+        <!-- Os itens abaixo viram links conforme cada tela for criada -->
+        <nav class="menu">
+            <span class="item desativado">Categorias <small>em breve</small></span>
+            <span class="item desativado">Produtos <small>em breve</small></span>
+            <span class="item desativado">Movimentações <small>em breve</small></span>
+            <span class="item desativado">Histórico <small>em breve</small></span>
+        </nav>
+    </main>
+
+    <script src="/js/principal.js"></script>
+</body>
+</html>

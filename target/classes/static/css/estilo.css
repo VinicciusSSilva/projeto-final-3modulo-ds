@@ -1,0 +1,111 @@
+/* Estilo compartilhado por todas as telas */
+:root {
+    --cor-principal: #1f6feb;
+    --cor-principal-escura: #1858bb;
+    --cor-fundo: #f3f5f9;
+    --cor-card: #ffffff;
+    --cor-texto: #1c2430;
+    --cor-suave: #6b7686;
+    --cor-erro: #b42318;
+    --cor-erro-fundo: #fdecea;
+    --cor-ok: #067647;
+    --cor-ok-fundo: #e7f6ee;
+    --cor-borda: #d8dee8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* ===== Login e cadastro (card centralizado) ===== */
+.tela-centro {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--cor-card);
+    border-radius: 12px;
+    padding: 32px 28px;
+    box-shadow: 0 6px 24px rgba(20, 30, 50, 0.1);
+}
+
+.card h1 { margin: 0 0 4px; font-size: 1.5rem; }
+.card .subtitulo { margin: 0 0 20px; color: var(--cor-suave); font-size: 0.95rem; }
+
+label { display: block; margin: 14px 0 6px; font-size: 0.9rem; font-weight: 600; }
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+input:focus { outline: 2px solid var(--cor-principal); border-color: transparent; }
+
+button, .botao {
+    display: inline-block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cor-principal);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+button:hover, .botao:hover { background: var(--cor-principal-escura); }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.rodape-card { margin-top: 18px; text-align: center; font-size: 0.9rem; color: var(--cor-suave); }
+.rodape-card a { color: var(--cor-principal); text-decoration: none; font-weight: 600; }
+
+/* ===== Mensagens de sucesso e erro ===== */
+.mensagem { display: none; margin-bottom: 14px; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; }
+.mensagem.erro { display: block; background: var(--cor-erro-fundo); color: var(--cor-erro); }
+.mensagem.ok { display: block; background: var(--cor-ok-fundo); color: var(--cor-ok); }
+
+/* ===== Página principal ===== */
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--cor-card);
+    border-bottom: 1px solid var(--cor-borda);
+}
+.topo h1 { margin: 0; font-size: 1.2rem; }
+.topo .usuario { display: flex; align-items: center; gap: 14px; color: var(--cor-suave); }
+.topo form { margin: 0; }
+.topo button { width: auto; margin: 0; padding: 7px 14px; font-size: 0.9rem; }
+
+.conteudo { max-width: 900px; margin: 32px auto; padding: 0 16px; }
+.conteudo h2 { margin-top: 0; }
+
+.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.menu .item {
+    padding: 22px 18px;
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 600;
+}
+.menu .item small { display: block; margin-top: 6px; font-weight: 400; color: var(--cor-suave); }
+.menu .item.desativado { opacity: 0.55; cursor: not-allowed; }
