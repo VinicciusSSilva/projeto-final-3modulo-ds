@@ -25,11 +25,11 @@
 |---|---|---|---|
 | 1 | Base (feita) | pom, application.properties, script SQL, model, repository | Modelagem, camadas, conexão/persistência |
 | 2 | Segurança e usuários (feita) | SecurityConfig, UsuarioDetailsService, UsuarioService/Controller, GlobalExceptionHandler, telas login, cadastro e principal | RF01, RF02 |
-| 3 | Categorias | CategoriaService/Controller, bloqueio de exclusão com produtos | RF03 |
-| 4 | Produtos | ProdutoService/Controller, usuário logado automático, pesquisa por nome | RF04, RF05 |
-| 5 | Movimentações | `@Transactional`, entrada/saída, bloqueio de saída > estoque | RF06 |
-| 6 | Histórico | listagem de movimentações | RF07 |
-| 7 | Interface | login, cadastro, principal, produtos, categorias, movimentações, histórico | Interface |
+| 3 | Categorias (feita) | CategoriaService/Controller, bloqueio de exclusão com produtos | RF03 |
+| 4 | Produtos (feita) | ProdutoService/Controller, usuário logado automático, pesquisa por nome | RF04, RF05 |
+| 5 | Movimentações (feita) | `@Transactional`, entrada/saída, bloqueio de saída > estoque | RF06 |
+| 6 | Histórico (feita) | listagem de movimentações | RF07 |
+| 7 | Interface (feita) | login, cadastro, principal, produtos, categorias, movimentações, histórico | Interface |
 | 8 | Entrega | modelo lógico (imagem), script SQL, instruções de execução, ZIP | Entrega |
 
 ## Decisões
