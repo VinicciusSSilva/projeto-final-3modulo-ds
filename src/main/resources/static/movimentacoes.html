@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimentações - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Controle de Estoque</h1>
+        <nav class="navegacao">
+            <a href="/index.html">Início</a>
+            <a href="/categorias.html">Categorias</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/movimentacoes.html" class="ativo">Movimentações</a>
+            <a href="/historico.html">Histórico</a>
+        </nav>
+        <div class="usuario">
+            <span id="nomeUsuario">Carregando...</span>
+            <form action="/logout" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo largo">
+        <h2>Movimentações</h2>
+        <div id="mensagem" class="mensagem"></div>
+
+        <section class="painel">
+            <h3>Registrar entrada ou saída</h3>
+            <p class="dica">O usuário e a data/hora são preenchidos automaticamente. A saída não pode ser maior que o estoque.</p>
+            <form id="formMovimentacao">
+                <div class="linha-campos">
+                    <div>
+                        <label for="produto">Produto</label>
+                        <select id="produto" required></select>
+                    </div>
+                    <div>
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo" required>
+                            <option value="ENTRADA">Entrada (aumenta o estoque)</option>
+                            <option value="SAIDA">Saída (diminui o estoque)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="quantidade">Quantidade</label>
+                        <input type="number" id="quantidade" min="1" step="1" required>
+                    </div>
+                </div>
+                <p class="info-estoque" id="infoEstoque"></p>
+                <div class="acoes-form">
+                    <button type="submit" id="botaoRegistrar">Registrar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="/js/comum.js"></script>
+    <script src="/js/movimentacoes.js"></script>
+</body>
+</html>

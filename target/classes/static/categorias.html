@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Controle de Estoque</h1>
+        <nav class="navegacao">
+            <a href="/index.html">Início</a>
+            <a href="/categorias.html" class="ativo">Categorias</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/movimentacoes.html">Movimentações</a>
+            <a href="/historico.html">Histórico</a>
+        </nav>
+        <div class="usuario">
+            <span id="nomeUsuario">Carregando...</span>
+            <form action="/logout" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo largo">
+        <h2>Categorias</h2>
+        <div id="mensagem" class="mensagem"></div>
+
+        <section class="painel">
+            <h3 id="tituloFormulario">Nova categoria</h3>
+            <form id="formCategoria">
+                <div class="linha-campos">
+                    <div>
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" maxlength="100" required>
+                    </div>
+                    <div>
+                        <label for="descricao">Descrição (opcional)</label>
+                        <input type="text" id="descricao" maxlength="255">
+                    </div>
+                </div>
+                <div class="acoes-form">
+                    <button type="submit" id="botaoSalvar">Salvar</button>
+                    <button type="button" id="botaoCancelar" class="botao-sec" hidden>Cancelar edição</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="painel">
+            <div class="barra-busca">
+                <div>
+                    <label for="busca">Pesquisar por nome</label>
+                    <input type="text" id="busca" placeholder="Digite parte do nome">
+                </div>
+                <button type="button" id="botaoLimparBusca" class="botao-sec">Limpar</button>
+            </div>
+            <div class="tabela-area">
+                <table>
+                    <thead>
+                        <tr><th>Nome</th><th>Descrição</th><th></th></tr>
+                    </thead>
+                    <tbody id="corpoTabela"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/comum.js"></script>
+    <script src="/js/categorias.js"></script>
+</body>
+</html>

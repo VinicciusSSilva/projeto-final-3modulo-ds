@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Controle de Estoque</h1>
+        <nav class="navegacao">
+            <a href="/index.html">Início</a>
+            <a href="/categorias.html">Categorias</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/movimentacoes.html">Movimentações</a>
+            <a href="/historico.html" class="ativo">Histórico</a>
+        </nav>
+        <div class="usuario">
+            <span id="nomeUsuario">Carregando...</span>
+            <form action="/logout" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo largo">
+        <h2>Histórico de movimentações</h2>
+        <div id="mensagem" class="mensagem"></div>
+
+        <section class="painel">
+            <div class="barra-busca">
+                <div>
+                    <label for="filtroProduto">Filtrar por produto</label>
+                    <select id="filtroProduto"></select>
+                </div>
+            </div>
+            <div class="tabela-area">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data e hora</th>
+                            <th>Produto</th>
+                            <th>Tipo</th>
+                            <th class="numero">Quantidade</th>
+                            <th>Usuário</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/comum.js"></script>
+    <script src="/js/historico.js"></script>
+</body>
+</html>
