@@ -2,6 +2,9 @@ package br.com.estoque.model;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -35,6 +38,7 @@ public class Movimentacao {
 
     @NotNull(message = "O tipo de movimentação é obrigatório")
     @Enumerated(EnumType.STRING) // Grava o texto ENTRADA/SAIDA em vez do número
+    @JdbcTypeCode(SqlTypes.VARCHAR) // Mantém a coluna como VARCHAR(10), igual ao script SQL (e não ENUM do MySQL)
     @Column(nullable = false, length = 10)
     private TipoMovimentacao tipo;
 

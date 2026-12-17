@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS movimentacoes (
   id_produto      BIGINT      NOT NULL,
   id_usuario      BIGINT      NOT NULL,
   PRIMARY KEY (id_movimentacao),
+  INDEX idx_mov_data_hora (data_hora), -- acelera o histórico (ORDER BY data_hora DESC)
   CONSTRAINT ck_mov_tipo       CHECK (tipo IN ('ENTRADA', 'SAIDA')),
   CONSTRAINT ck_mov_quantidade CHECK (quantidade > 0),
   CONSTRAINT fk_mov_produto FOREIGN KEY (id_produto)

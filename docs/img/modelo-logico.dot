@@ -1,0 +1,52 @@
+digraph modelo_logico {
+  graph [rankdir=LR, splines=ortho, nodesep=0.9, ranksep=1.5, pad=0.4, fontname="Helvetica", bgcolor="white",
+         label=<<B>Modelo lógico – Sistema de Controle de Estoque</B><BR/><FONT POINT-SIZE="11" COLOR="#555555">PK = chave primária · FK = chave estrangeira · UK = valor único · ON DELETE RESTRICT em todas as chaves estrangeiras</FONT>>,
+         labelloc=t, fontsize=18];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=11, color="#374151", dir=both];
+
+  usuarios [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e3a8a">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e3a8a"><FONT COLOR="white"><B>usuarios</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>id_usuario</B></TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">nome</TD><TD ALIGN="LEFT">VARCHAR(100)</TD></TR>
+      <TR><TD ALIGN="LEFT">UK</TD><TD ALIGN="LEFT">login</TD><TD ALIGN="LEFT">VARCHAR(50)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">senha (hash BCrypt)</TD><TD ALIGN="LEFT">VARCHAR(100)</TD></TR>
+    </TABLE>>];
+
+  categorias [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e3a8a">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e3a8a"><FONT COLOR="white"><B>categorias</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>id_categoria</B></TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">nome</TD><TD ALIGN="LEFT">VARCHAR(100)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">descricao (opcional)</TD><TD ALIGN="LEFT">VARCHAR(255)</TD></TR>
+    </TABLE>>];
+
+  produtos [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e3a8a">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e3a8a"><FONT COLOR="white"><B>produtos</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>id_produto</B></TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">nome</TD><TD ALIGN="LEFT">VARCHAR(100)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">quantidade (≥ 0)</TD><TD ALIGN="LEFT">INT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">preco (≥ 0)</TD><TD ALIGN="LEFT">DECIMAL(10,2)</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">id_categoria</TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">id_usuario</TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+    </TABLE>>];
+
+  movimentacoes [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e3a8a">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e3a8a"><FONT COLOR="white"><B>movimentacoes</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>id_movimentacao</B></TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">tipo (ENTRADA | SAIDA)</TD><TD ALIGN="LEFT">VARCHAR(10)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">quantidade (&gt; 0)</TD><TD ALIGN="LEFT">INT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">data_hora</TD><TD ALIGN="LEFT">DATETIME(6)</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">id_produto</TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">id_usuario</TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+    </TABLE>>];
+
+  // 1 ---< N  (cada tabela "pai" tem vários "filhos")
+  categorias -> produtos      [arrowtail=crowodot, arrowhead=teetee, xlabel="classifica  "];
+  usuarios   -> produtos      [arrowtail=teetee, arrowhead=crowodot, xlabel="cadastra  "];
+  produtos   -> movimentacoes [arrowtail=crowodot, arrowhead=teetee, xlabel="tem  "];
+  usuarios   -> movimentacoes [arrowtail=crowodot, arrowhead=teetee, xlabel="registra  "];
+}

@@ -30,18 +30,18 @@
 | 5 | Movimentações (feita) | `@Transactional`, entrada/saída, bloqueio de saída > estoque | RF06 |
 | 6 | Histórico (feita) | listagem de movimentações | RF07 |
 | 7 | Interface (feita) | login, cadastro, principal, produtos, categorias, movimentações, histórico | Interface |
-| 8 | Entrega | modelo lógico (imagem), script SQL, instruções de execução, ZIP | Entrega |
+| 8 | Entrega (feita) | modelo lógico (imagem), script SQL, instruções de execução, documentação, ZIP | Entrega |
 
 ## Decisões
 - Banco: `estoque_db`, script em `database/estoque_db.sql`.
 - Dados do banco só no `application.properties`.
-- `ddl-auto=update` no desenvolvimento; trocar para `validate` na entrega.
+- `ddl-auto=validate` na versão final (o Hibernate só confere o banco; `update` fica restrito ao desenvolvimento).
 - Tipo da movimentação gravado como texto (`ENTRADA`/`SAIDA`).
 - Chaves estrangeiras com `ON DELETE RESTRICT`.
 - Saída de estoque: lock pessimista (`buscarParaAtualizarEstoque`) dentro do `@Transactional` do service.
 
 ## Como testar esta etapa
 1. Rodar `database/estoque_db.sql` no MySQL Workbench.
-2. Ajustar `DB_USER`/`DB_PASSWORD` (ou editar o application.properties).
+2. Definir as variáveis de ambiente `DB_USER` (padrão `root`) e `DB_PASSWORD`.
 3. Rodar `EstoqueApplication`. Se subir sem erro e mostrar o `Hibernate` mapeando as 4 tabelas, a conexão e o mapeamento estão corretos.
 4. Com o Spring Security ativo, qualquer página pede login até a etapa 2.

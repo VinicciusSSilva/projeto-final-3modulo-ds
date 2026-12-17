@@ -3,6 +3,7 @@ package br.com.estoque.repository;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
@@ -15,7 +16,13 @@ import jakarta.persistence.LockModeType;
 @Repository // Marca como a camada de acesso ao banco
 public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 
-    // Pesquisa pelo nome do produto (RF05)
+    // Lista todos já trazendo categoria e usuário no mesmo SELECT (JOIN), em vez de 1 consulta extra por produto
+    @Override
+    @EntityGraph(attributePaths = { "categoria", "usuario" })
+    List<Produto> findAll();
+
+    // Pesquisa pelo nome do produto (RF05), também com categoria e usuário no mesmo SELECT
+    @EntityGraph(attributePaths = { "categoria", "usuario" })
     List<Produto> findByNomeContainingIgnoreCase(String nome);
 
     // Retorna true se a categoria ainda tem produtos (impede a exclusão no RF03)
